@@ -1,6 +1,6 @@
 {
  "name": "Setudio Arranger",
- "short_name": "Arranger",
+ "short_name": "Setudio Arranger",
  "description": "A chord lead sheet maker for bands. Setudio by Kirox.",
  "start_url": "./",
  "scope": "./",
@@ -21,7 +21,7 @@
    "purpose": "any"
   },
   {
-   "src": "icons/icon-512.png",
+   "src": "icons/icon-mask-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

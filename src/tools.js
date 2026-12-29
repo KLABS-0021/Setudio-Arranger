@@ -29,7 +29,7 @@ async function mic(on){
   if(!on){TU.ask++;TU.on=false;TU.st?.getTracks().forEach(t=>t.stop());TU.st=null;TU.src?.disconnect();TU.src=null;TU.h=[];sleepy();if(TAB=='t')tUI();return}
   const me=++TU.ask;$('t-msg').textContent='Waiting for the microphone…';
   if(!navigator.mediaDevices?.getUserMedia)return $('t-msg').textContent='This view can’t use the microphone. Open the app in a browser.';
-  stop();pStop();wake();try{sessionStorage.setItem(TK+'-ask',Date.now())}catch{}
+  stop();pStop();wake();try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}try{sessionStorage.setItem(TK+'-ask',Date.now())}catch{}
   try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});try{sessionStorage.removeItem(TK+'-ask')}catch{}if(me!=TU.ask||TAB!='t'){s.getTracks().forEach(t=>t.stop());return}
     if(AC.state!='running')await AC.resume();TU.st=s;TU.src=AC.createMediaStreamSource(s);if(!TU.an){TU.an=AC.createAnalyser();TU.an.fftSize=4096;const z=AC.createGain();z.gain.value=0;TU.an.connect(z);z.connect(AC.destination)}TU.src.connect(TU.an);TU.buf=new Float32Array(4096);TU.on=true;TU.h=[];s.getTracks()[0].onended=()=>mic(false);tUI();hearT();awake()}
   catch(e){if(me!=TU.ask)return;TU.on=false;tUI();$('t-msg').textContent=micMsg[e?.name]||'The microphone couldn’t start. Try again.'}}

@@ -45,7 +45,8 @@ function song(){                   // the whole chart as notes in seconds
   CX=old;return{seq,hits:hits.sort((a,b)=>a.t-b.t),clicks,end:T0};
 }
 let AC,OUT,BUF={},LD={},PL=null,tok=0;
-function wake(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;c.connect(AC.destination);OUT=AC.createGain();OUT.gain.value=.8;OUT.connect(c)}if(AC.state!='running')AC.resume()}
+function wake(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;c.connect(AC.destination);OUT=AC.createGain();OUT.gain.value=.8;OUT.connect(c)}if(AC.state!='running')AC.resume()?.catch?.(()=>{});
+  try{if(navigator.audioSession)navigator.audioSession.type=TU.on?'play-and-record':'playback'}catch{}}      // on an iPad or iPhone, plays even when the silent switch is on
 function load(s,tell){             // a few recorded notes of one instrument; the ones between are tuned from the nearest
   if(LD[s])return LD[s];const N=SDT[s].n,o={};let k=0;
   const get_=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.arrayBuffer()},Z=SDT[s].b,all_=Z&&get_(`sounds/${s}.mp3`);let at=0;const cuts=N.map((_,i)=>Z&&[at,at+=Z[i]]);

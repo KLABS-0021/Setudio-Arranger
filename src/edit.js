@@ -24,7 +24,7 @@ function valid(d){                 // reads a saved song or a song file, keeping
     if(b.ar&&typeof b.ar=='object'){const a={};for(const q in b.ar){const v=String(b.ar[q]).replace(/[^stmaf]/g,'');if(v&&Number.isFinite(+q))a[+q]=v}if(Object.keys(a).length)n.ar=a}
     const l=goodInk(b.ink);if(l&&l.length)n.ink=l;return n})}));return o}catch{return null}finally{CX=old}}
 function edit(fn,g=''){const n=Date.now();if(!g||g!=tag||n-tagT>1500){past.push(JSON.stringify(S));if(past.length>120)past.shift()}tag=g;tagT=n;next=[];fn();store();btns();draw()}
-function swap(a,b){if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.pop());tag='';store();fit();all()}
+function swap(a,b){if(!a.length)return;unpop();b.push(JSON.stringify(S));S=JSON.parse(a.pop());tag='';store();fit();all()}
 // moving, copying or deleting bars never changes the time, key or tempo of the music around them
 function keep(fn){const M=new Map(flat().map(x=>[x.bar,{t:x.t,k:x.k,q:x.q}])),copy=(a,b)=>a.bars.forEach((x,i)=>M.set(b.bars[i],M.get(x)));fn(copy);
   const F=S.secs.flatMap(s=>s.bars),w=M.get(F[0]);if(w){S.time=w.t;S.key=w.k;if(w.q)S.tempo=w.q}let r={t:S.time,k:S.key,q:S.tempo};

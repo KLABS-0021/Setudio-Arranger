@@ -14,7 +14,10 @@ const SUBN=[[0,''],[.25,'e'],[.5,'&'],[.75,'a'],[.125,'+1'],[.375,'+3'],[.625,'+
 const sub=o=>{const u=U(),f=SUBN.find(s=>s[0]*u==o);return f?f[1]:o*3==u?'t2':o*3==2*u?'t3':'~'+o},pname=t=>Math.floor(t/U())+1+sub(t%U());
 function ptick(s){const m=s.match(/^(\d{1,2})(e|&|a|\+[1357]|t[23]|~\d+)?$/i);if(!m||+m[1]<1||+m[1]>beats())return null;const u=U(),x=(m[2]||'').toLowerCase(),o=x[0]=='~'?+x.slice(1):x=='t2'?u/3:x=='t3'?2*u/3:SUBN.find(k=>k[1]==x)[0]*u;return o>=u||o%1?null:(m[1]-1)*u+o}
 const HOLD=/^[.\/]$/,NCH=/^n\.?c\.?$/i;
-const toks=s=>s.replace(/\bn\.? ?c\b\.?/gi,'NC').replace(/…/g,'...').replace(/[–—]/g,'-').replace(/\s*@\s*/g,'@').replace(/\./g,' . ').trim().split(/\s+/).filter(Boolean);
+// what people really type: commas, bars or dashes between chords, a space inside one chord, the letter o for diminished
+const tidy_=s=>s.replace(/(^|\s)[1-7](?:-[1-7]){2,}(?=\s|$)/g,m=>m.replace(/-/g,' ')).replace(/(^|\s)([A-Ga-g][#b♯♭]?) +minor +(?=\d)/gi,'$1$2m').replace(/\bno[ -]?chord\b/gi,'NC').replace(/△/g,'Δ').replace(/[|,;，、](?![^(]*\))/g,' ').replace(/\s[–—-]+\s/g,' ').replace(/[–—]/g,'-').replace(/([A-Ga-g1-7][^\s-]*)-(?=[A-G](?![A-Z]))/g,'$1 ')
+  .replace(/(^|\s)([A-Ga-g][#b♯♭]?)o(?=7|\/|\s|$)/g,'$1$2°').replace(/(^|\s)([A-Ga-g][#b♯♭]?) +(major|maj|minor|min|dim|aug|sus)(?=\d|\s|$|\/|\()/gi,'$1$2$3').replace(/(^|\s)([A-Ga-g][#b♯♭]?(?:maj|min|m|M|dim|sus|add)) +(\d+)(?=\s|$)/g,'$1$2$3').replace(/(^|\s)([A-Ga-g][#b♯♭]?)major(?=\s|$)/gi,'$1$2').replace(/(^|\s)([A-Ga-g][#b♯♭]?)minor(?=\d|\s|$|\/)/gi,'$1$2m');
+const toks=s=>tidy_(s).replace(/\bn\.? ?c\b\.?/gi,'NC').replace(/…/g,'...').replace(/[–—]/g,'-').replace(/\s*@\s*/g,'@').replace(/\./g,' . ').trim().split(/\s+/).filter(Boolean);
 const cut=x=>{const i=x.lastIndexOf('@');return i<0?[x,null]:[x.slice(0,i),x.slice(i+1)]};
 function bar(s){                   // chord text -> {ev:[{t,x,c|nc|bad}],rep,err}, t in ticks
   const n=beats(),u=U(),k=toks(s),o={ev:[],rep:false,err:''};
